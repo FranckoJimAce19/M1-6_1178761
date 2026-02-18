@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Revisión por Pares</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="contenedor">
+      <header>
+        <h1>Gestión de Revisión por Pares</h1>
+        <p>Asignación de revisores y seguimiento de artículos</p>
+      </header>
+
+      <main>
+        <section class="seccion-formulario tarjeta">
+          <h2>Asignar Revisor</h2>
+          <form id="formulario-asignacion">
+            <div class="grupo-formulario">
+              <label for="seleccion-articulo">Seleccionar Artículo</label>
+              <select id="seleccion-articulo" required>
+                <option value="" disabled selected>Elija un artículo...</option>
+                <!-- Opciones cargadas por JS -->
+              </select>
+            </div>
+            <div class="grupo-formulario">
+              <label for="nombre-revisor">Nombre del Revisor</label>
+              <input
+                type="text"
+                id="nombre-revisor"
+                placeholder="Ej. Francisco Jiménez"
+                pattern="^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ ]+$"
+                maxlength="60"
+                title="Solo letras, números y espacios. Máximo 60 caracteres."
+                required
+              />
+            </div>
+            <button type="submit" class="boton-primario">
+              Crear Asignación
+            </button>
+            <p id="mensaje-error" class="texto-error" style="display: none"></p>
+          </form>
+        </section>
+
+        <section class="seccion-lista tarjeta">
+          <div class="cabecera-lista">
+            <h2>Asignaciones Actuales</h2>
+            <div id="titulo-articulo-seleccionado" class="etiqueta">
+              Seleccione un artículo
+            </div>
+          </div>
+          <div id="lista-asignaciones" class="contenedor-lista">
+            <p class="estado-vacio">No hay asignaciones para este artículo.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="js/app.js"></script>
+  </body>
+</html>

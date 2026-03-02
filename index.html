@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Revisión por Pares PWA - M1.7</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="container">
+        <h1>Gestión Editorial Académica</h1>
+        <div
+          id="sync-status"
+          class="sync-indicator offline"
+          title="Estado de sincronización"
+        >
+          <span class="status-icon">●</span>
+          <span class="status-text">Sin conexión</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Vista: Asignación de Revisores -->
+      <section id="vista-de-asignacion" class="card">
+        <h2>Asignación de Revisores</h2>
+        <form id="formulario-asignacion">
+          <div class="form-group">
+            <label for="seleccion-articulo">Seleccionar Artículo</label>
+            <select id="seleccion-articulo" required>
+              <option value="" disabled selected>Elija un artículo...</option>
+            </select>
+          </div>
+
+          <!-- Este bloque se desplegará al seleccionar un artículo -->
+          <div id="detalle-formulario" style="display: none">
+            <div class="form-group">
+              <label for="nombre-revisor">Nombre del Revisor</label>
+              <input
+                type="text"
+                id="nombre-revisor"
+                placeholder="Ej. Dr. Nemesio Rodríguez"
+                required
+                maxlength="60"
+              />
+            </div>
+            <button type="submit" class="btn-primary">Asignar Revisor</button>
+            <p id="mensaje-error" class="error-msg" style="display: none"></p>
+
+            <div class="asignaciones-recientes">
+              <hr
+                style="
+                  margin: 2rem 0;
+                  border: 0;
+                  border-top: 1px solid var(--border);
+                "
+              />
+              <h3>Asignaciones para este Artículo</h3>
+              <div id="lista-asignaciones" class="asignaciones-list">
+                <p class="empty-state">No hay asignaciones registradas.</p>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <p>
+        &copy; 2026 Sistema de Gestión de Revisión por Pares - PWA Offline-First
+      </p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "Peer Review PWA",
+  "short_name": "ReviewPWA",
+  "description": "Sistema de Gestión de Revisión por Pares Académicos",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#6200EA",
+  "theme_color": "#6200EA",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

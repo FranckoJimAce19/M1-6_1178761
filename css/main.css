@@ -1,0 +1,512 @@
+/*
+ * main.css
+ * Core Design System for Peer Review PWA
+ * Colors: Yellow, Purple, Pink, Orange
+ */
+/* Import Google Fonts directly to ensure font availability. */
+/* Added 'display=swap' to url parameter to resolve Lighthouse Speed Index warning. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700&display=swap');
+
+/* Fallback local declarations if import fails, with font-display: swap for performance */
+@font-face {
+  font-family: 'Inter';
+  src: local('Inter Regular'), local('Inter-Regular');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  src: local('Outfit Regular'), local('Outfit-Regular');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  /* Color Palette */
+  --primary-yellow: #ffc107;
+  --primary-purple: #6200ea;
+  --primary-pink: #e91e63;
+  --primary-orange: #ff5722;
+
+  /* Gradients */
+  --grad-premium: linear-gradient(
+    135deg,
+    var(--primary-purple),
+    var(--primary-pink)
+  );
+  --grad-warm: linear-gradient(
+    135deg,
+    var(--primary-orange),
+    var(--primary-yellow)
+  );
+
+  /* Neutrals */
+  --bg-light: #f8f9fa;
+  --surface: #ffffff;
+  --text-main: #212121;
+  --text-muted: #757575;
+  --border: #e0e0e0;
+
+  /* Spacing & Borders */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Outfit", sans-serif;
+  color: var(--primary-purple);
+}
+
+/* Header & Navigation */
+header {
+  background: var(--grad-premium);
+  color: white;
+  padding: 2rem 1rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  color: white;
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  letter-spacing: -0.5px;
+}
+
+#role-selector {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  padding: 10px 24px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#role-selector button {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+#role-selector button:hover {
+  background: white;
+  color: var(--primary-purple);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Main Content Area */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem 4rem;
+}
+
+/* Adobe-inspired Cards & Layout */
+.article-card {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease;
+}
+
+.article-card:hover {
+  transform: scale(1.01);
+}
+
+.article-card h4 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.article-card p {
+  color: var(--text-muted);
+}
+
+.article-card strong {
+  color: var(--primary-orange);
+}
+
+/* Forms (Modern & Clean) */
+form {
+  background: var(--surface);
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 1.5rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+form input:focus {
+  outline: none;
+  border-color: var(--primary-pink);
+}
+
+form button[type="submit"] {
+  background: var(--grad-warm);
+  color: white;
+  width: 100%;
+  font-size: 1rem;
+  padding: 14px;
+}
+
+/* Meta-inspired Comments */
+.article-comments {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.article-comments ul {
+  list-style: none;
+}
+
+.article-comments li {
+  background: #f0f2f5;
+  border-radius: var(--radius-lg);
+  padding: 12px 18px;
+  margin-bottom: 10px;
+  position: relative;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.article-comments li strong {
+  display: block;
+  color: var(--primary-purple);
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+/* Micro-animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#app-content {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.sync-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 12px;
+  border-radius: var(--radius-lg);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+#sync-status {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#sync-status-text {
+  color: white;
+}
+
+#sync-status.online {
+  background-color: #4caf50;
+  box-shadow: 0 0 8px #4caf50;
+}
+
+#sync-status.offline {
+  background-color: #f44336;
+  box-shadow: 0 0 8px #f44336;
+}
+
+#sync-status.syncing {
+  animation: sync-pulse 1s infinite alternate;
+}
+
+@keyframes sync-pulse {
+  from { opacity: 0.4; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  color: #333;
+}
+.container-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+}
+.btn-danger-ghost {
+  background: transparent;
+  border: 1px solid #f44336;
+  color: #f44336;
+}
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+/* Sync Status Badges */
+.card-badges {
+    margin-bottom: 0.8rem;
+    display: flex;
+    gap: 5px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-warning {
+    background-color: #fff8e1;
+    color: #f57c00;
+    border: 1px solid #ffe082;
+}
+
+.pending-sync {
+    border-left: 5px solid #ffca28 !important;
+}
+
+.btn-sync-icon {
+    background: transparent;
+    padding: 2px 5px;
+    margin-left: 5px;
+    font-size: 1rem;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.btn-sync-icon:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* Role picker in Revisor view */
+.role-picker {
+    display: flex;
+    gap: 10px;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.role-btn {
+    background: rgba(255,255,255,0.15);
+    color: var(--primary-purple);
+    border: 2px solid var(--border);
+    padding: 8px 18px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.role-btn.active {
+    background: var(--primary-purple);
+    color: white;
+    border-color: var(--primary-purple);
+}
+
+.role-btn:hover {
+    border-color: var(--primary-purple);
+}
+
+/* Assignment controls */
+.assignment-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.assignment-controls select {
+    flex: 1;
+    min-width: 150px;
+    margin-bottom: 0;
+}
+
+/* ── Toast Notifications ─────────────────────────────── */
+#toast-container {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+}
+
+.toast {
+    background: #323232;
+    color: white;
+    padding: 12px 20px;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    max-width: 320px;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast-success { background: #1b5e20; }
+.toast-warning { background: #e65100; }
+.toast-error   { background: #b71c1c; }
+.toast-info    { background: #1a237e; }
+
+/* ── Time-ago / Link / Empty State ──────────────────── */
+.time-ago {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 4px 0 8px;
+}
+
+.article-link {
+    display: inline-block;
+    margin: 6px 0 10px;
+    font-size: 0.85rem;
+    color: var(--primary-purple);
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.2s;
+}
+.article-link:hover { opacity: 0.75; }
+
+.empty-state {
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 1.5rem 0;
+}
+
+.muted-note { color: var(--text-muted); font-size: 0.85rem; }
+
+/* ── Status Labels ───────────────────────────────────── */
+.status-pending  { color: var(--primary-orange); }
+.status-assigned { color: #2e7d32; }
+
+.badge-success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+
+/* ── Comment Item (Revisor view) ─────────────────────── */
+.my-comments {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+.my-comments h6 { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; }
+.comment-item {
+    background: #f9f9f9;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    margin-bottom: 8px;
+}
+.comment-item p { margin: 4px 0; font-size: 0.9rem; }
+
+/* ── Modal Actions ───────────────────────────────────── */
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 0.5rem;
+}
+.btn-cancel {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+}
+.btn-cancel:hover { background: #f5f5f5; }

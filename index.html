@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Lighthouse SEO: Meta Description -->
+    <meta
+      name="description"
+      content="PWA para gestión offline-first del proceso de revisión por pares de artículos científicos."
+    />
+    <title>Peer Review PWA | Ciencia & Colaboración</title>
+
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="css/main.css" />
+    <meta name="theme-color" content="#6200EA" />
+
+    <!-- Lighthouse Performance: Preload modules -->
+    <link rel="modulepreload" href="js/main.js" />
+    <link rel="modulepreload" href="js/logic/sync_service.js" />
+    <link rel="modulepreload" href="js/persistence/db.js" />
+  </head>
+  <body>
+    <header>
+      <div class="header-content">
+        <h1>Gestión de Revisión por Pares</h1>
+        <div class="sync-container" title="Estado de Sincronización">
+          <div id="sync-status" class="online"></div>
+          <span id="sync-status-text">Online</span>
+          <button
+            onclick="window.app.forceSync()"
+            class="btn-sync-icon"
+            title="Sincronizar ahora"
+          >
+            🔄
+          </button>
+        </div>
+      </div>
+      <nav id="role-selector">
+        <button onclick="window.app.setRole('autor')">Autor</button>
+        <button onclick="window.app.setRole('editor')">Editor</button>
+        <button onclick="window.app.setRole('revisor')">Revisor</button>
+      </nav>
+    </header>
+
+    <main id="app-content">
+      <!-- Content will be injected here by UI components -->
+      <p>Seleccione un rol para comenzar.</p>
+    </main>
+
+    <footer class="main-footer">
+      <div class="container container-flex">
+        <p>&copy; 2026 - Ciencia & Colaboración</p>
+        <button
+          id="btn-instalar"
+          style="display: none"
+          class="btn-sm btn-accent"
+        >
+          Instalar App
+        </button>
+      </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("/sw.js")
+            .then((reg) => console.log("SW registrado", reg))
+            .catch((err) => console.log("Error Registro SW", err));
+        });
+      }
+    </script>
+  </body>
+</html>
